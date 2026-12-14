@@ -49,6 +49,9 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 140, len(ENTRY)
     assert "\n" not in ENTRY
     assert ENTRY.strip() == ENTRY and ENTRY.strip()
+    # Readable at a glance: single spaces only, so the note never
+    # wraps oddly or shows a gap when copied onto a sticky note.
+    assert "  " not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
